@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stewart-ship-sim"
+version = "0.1.0"
+description = "30 m ship with a deck-mounted Stewart platform in regular waves (Capytaine + MuJoCo)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "capytaine>=3.1",
+    "mujoco>=3.3",
+    "numpy",
+    "matplotlib",
+    "xarray",
+    "netcdf4",
+    "imageio",
+    "imageio-ffmpeg",
+]
+
+[project.scripts]
+stewart-ship-sim = "stewart_ship_sim.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stewart_ship_sim"]
+
+[tool.ruff]
+line-length = 120

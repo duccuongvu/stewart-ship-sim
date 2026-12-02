@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Kết quả sinh ra (tạo lại bằng run_bem.py / sim_mujoco.py)
+results/*
+!results/*.png
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
