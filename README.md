@@ -6,6 +6,18 @@ A 30 m ship with a Stewart platform mounted on its deck, in regular waves.
 - **MuJoCo** drives the ship along that RAO motion in the time domain, with the Stewart platform on deck and
   every leg joint locked. It records how the upper platform moves and accelerates, and the holding force in each leg.
 
+<p align="center">
+  <img src="docs/media/hero_beta135_world.webp" width="100%" alt="Ship with a Stewart platform in bow-quartering waves (135°)">
+  <br><em>λ = L = 30 m, A = 0.5 m, bow-quartering sea (135°), steady state, two wave periods looped</em>
+</p>
+
+| | Head sea (180°) | Bow quartering (135°) | Beam sea (90°) |
+|---|---|---|---|
+| **Close-up** | ![](docs/media/close_beta180.webp) | ![](docs/media/close_beta135.webp) | ![](docs/media/close_beta90.webp) |
+| **On board** | ![](docs/media/onboard_beta180.webp) | ![](docs/media/onboard_beta135.webp) | ![](docs/media/onboard_beta90.webp) |
+
+The previews are cut from the 1080p MP4s that `stewart-ship-sim sim` writes to `results/` (see [Media](#media)).
+
 ## Setup
 
 The Stewart platform model is the git submodule
@@ -74,6 +86,20 @@ The wave direction uses the Capytaine convention (0° = following sea, 180° = h
 | RAO | Motion (β = 180°) | Leg forces (β = 180°) |
 |---|---|---|
 | ![RAO](results/rao.png) | ![motion](results/motion_beta180.png) | ![leg forces](results/leg_forces_beta180.png) |
+
+## Media
+
+The full videos (3 cameras × 3 wave directions, 1080p, about 46 MB) are not tracked in git.
+The looping previews in `docs/media/` are animated WebP files: exactly two steady-state wave periods, so they loop
+without a jump. To rebuild them after re-rendering:
+
+```bash
+FF=$(python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())")
+# start inside the steady state (after the 2-period ramp), length = 2 T = 8.767 s
+$FF -ss 13.15 -t 8.767 -i results/ship_stewart_beta135_world.mp4 \
+    -vf "fps=15,scale=960:-1:flags=lanczos" -c:v libwebp -q:v 55 -compression_level 6 -loop 0 -an \
+    docs/media/hero_beta135_world.webp
+```
 
 ## Assumptions
 
